@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Intivo — Concept Validation Plan</title>
+<style>
+  :root{
+    --ink:#14212b;
+    --muted:#5d6b75;
+    --paper:#f7f7f3;
+    --white:#ffffff;
+    --blue:#1f6bff;
+    --blue-soft:#eaf1ff;
+    --teal:#0f9b8e;
+    --teal-soft:#e4f6f2;
+    --orange:#f06b3f;
+    --orange-soft:#fff0e9;
+    --yellow:#f4c95d;
+    --yellow-soft:#fff7d9;
+    --line:#dfe5e7;
+    --shadow:0 14px 32px rgba(20,33,43,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e8ecec;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+  .page{max-width:1180px;margin:32px auto;background:var(--paper);box-shadow:0 24px 70px rgba(20,33,43,.15);overflow:hidden}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 52px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .brand{font-weight:900;letter-spacing:.22em;color:var(--ink)}
+  .status{display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block}
+  .hero{padding:60px 52px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;position:relative;overflow:hidden;background:linear-gradient(135deg,#fbfcfb 0%,#f6f7f2 62%,#eff6ff 100%)}
+  .hero:after{content:"";position:absolute;width:430px;height:430px;border-radius:50%;right:-150px;top:-180px;border:1px solid rgba(31,107,255,.13);box-shadow:0 0 0 24px rgba(31,107,255,.025),0 0 0 54px rgba(31,107,255,.02)}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+  h1{font-size:clamp(40px,5.4vw,72px);line-height:.96;letter-spacing:-.065em;margin:0 0 24px;max-width:720px}
+  .lead{font-size:19px;line-height:1.48;max-width:650px;color:#3f4e58;margin:0}
+  .hero-note{align-self:end;position:relative;z-index:1;background:var(--ink);color:var(--white);padding:26px;border-radius:18px;box-shadow:var(--shadow)}
+  .hero-note .kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#a9bac4;font-weight:800;margin-bottom:13px}
+  .hero-note strong{display:block;font-size:25px;line-height:1.12;letter-spacing:-.03em;margin-bottom:12px}
+  .hero-note p{font-size:14px;color:#d7e0e5;margin:0}
+  .section{padding:50px 52px;border-top:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+  .section-number{color:var(--orange);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+  h2{font-size:34px;line-height:1.05;letter-spacing:-.045em;margin:0}
+  .section-intro{max-width:480px;color:var(--muted);font-size:14px;margin:0}
+  .objective{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px}
+  .objective-card{padding:28px;border-radius:18px;min-height:195px}
+  .objective-card.main{background:var(--blue);color:white;position:relative;overflow:hidden}
+  .objective-card.main:before{content:"";position:absolute;right:-48px;bottom:-70px;width:220px;height:220px;border:1px solid rgba(255,255,255,.28);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.05),0 0 0 48px rgba(255,255,255,.04)}
+  .objective-card h3{font-size:28px;letter-spacing:-.04em;line-height:1.05;margin:0 0 18px;position:relative;z-index:1}
+  .objective-card p{margin:0;max-width:440px;position:relative;z-index:1;color:rgba(255,255,255,.86);font-size:15px}
+  .objective-card.side{background:var(--yellow-soft);border:1px solid #f1dfa5;display:flex;flex-direction:column;justify-content:space-between}
+  .mini-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:#8c6d17}
+  .side-quote{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.12;max-width:360px}
+  .audience{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pill{padding:8px 11px;border-radius:99px;background:#fff;border:1px solid #eadca9;font-size:12px;font-weight:750;color:#5c4c17}
+  .validation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .validation-card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:21px;min-height:165px;position:relative;box-shadow:0 4px 10px rgba(20,33,43,.025)}
+  .validation-card .num{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:.12em}.validation-card h3{font-size:20px;letter-spacing:-.03em;margin:17px 0 8px}.validation-card p{font-size:13px;color:var(--muted);margin:0}.validation-card:nth-child(2) .num,.validation-card:nth-child(5) .num{color:var(--teal)}.validation-card:nth-child(3) .num,.validation-card:nth-child(6) .num{color:var(--orange)}
+  .workflow-wrap{background:var(--ink);border-radius:18px;padding:30px;color:white;overflow:hidden}.workflow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}.workflow:before{content:"";position:absolute;top:24px;left:9%;right:9%;border-top:1px dashed rgba(255,255,255,.35)}.step{position:relative;text-align:center;padding:0 7px}.step-dot{margin:0 auto 15px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#273944;border:1px solid rgba(255,255,255,.3);font-weight:900;font-size:14px;position:relative;z-index:1}.step:first-child .step-dot{background:var(--blue);border-color:var(--blue)}.step:nth-child(3) .step-dot{background:var(--orange);border-color:var(--orange)}.step:nth-child(5) .step-dot{background:var(--teal);border-color:var(--teal)}.step h3{font-size:14px;margin:0 0 5px}.step p{font-size:11px;line-height:1.35;margin:0;color:#aab8bf}.workflow-foot{border-top:1px solid rgba(255,255,255,.13);margin-top:28px;padding-top:19px;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#b9c8ce}.workflow-foot strong{color:white}
+  .capture{display:grid;grid-template-columns:1fr 1.35fr;gap:18px}.capture-intro{border-radius:18px;background:var(--orange-soft);border:1px solid #f7d4c7;padding:28px}.capture-intro h3{font-size:25px;letter-spacing:-.04em;line-height:1.08;margin:0 0 14px}.capture-intro p{font-size:14px;color:#765246;margin:0 0 22px}.rule{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#69483b;margin-top:13px}.rule span{flex:none;width:18px;height:18px;background:var(--orange);border-radius:50%;color:white;display:grid;place-items:center;font-size:11px;font-weight:900;margin-top:1px}.capture-stack{display:grid;gap:9px}.capture-row{display:grid;grid-template-columns:145px 1fr;align-items:center;gap:18px;background:white;border:1px solid var(--line);border-radius:12px;padding:15px 18px}.capture-row .label{font-weight:850;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.capture-row .value{font-size:13px;color:var(--muted)}.capture-row:nth-child(1) .label{color:var(--blue)}.capture-row:nth-child(2) .label{color:var(--teal)}.capture-row:nth-child(3) .label{color:var(--orange)}.capture-row:nth-child(4) .label{color:#8a6a17}.capture-row:nth-child(5) .label{color:#6b4db3}.capture-row:nth-child(6) .label{color:#0b7d73}.capture-row:nth-child(7) .label{color:#b14a2b}.capture-row:nth-child(8) .label{color:#45545e}.capture-row:nth-child(9) .label{color:var(--blue)}
+  .synthesis{display:grid;grid-template-columns:1fr 1fr;gap:18px}.synth-card{background:white;border:1px solid var(--line);border-radius:18px;padding:27px}.synth-card h3{margin:0 0 7px;font-size:21px;letter-spacing:-.03em}.synth-card>p{color:var(--muted);font-size:13px;margin:0 0 19px}.signal-list{display:grid;gap:10px}.signal{display:flex;align-items:center;gap:12px;font-size:13px}.signal i{display:block;width:9px;height:9px;border-radius:50%;background:var(--teal)}.signal:nth-child(2) i{background:var(--blue)}.signal:nth-child(3) i{background:var(--orange)}.signal:nth-child(4) i{background:var(--yellow)}.evidence-bar{height:12px;border-radius:99px;background:#edf0f0;overflow:hidden;display:flex;margin:21px 0 10px}.evidence-bar span:nth-child(1){width:58%;background:var(--teal)}.evidence-bar span:nth-child(2){width:26%;background:var(--blue)}.evidence-bar span:nth-child(3){width:16%;background:var(--orange)}.legend{display:flex;gap:17px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.legend .a b{background:var(--teal)}.legend .b b{background:var(--blue)}.legend .c b{background:var(--orange)}
+  .funnel{background:linear-gradient(135deg,#eef5ff,#f6fbfa);border:1px solid #d9e6ef;border-radius:18px;padding:28px}.funnel-track{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}.funnel-step{min-height:122px;padding:18px 15px;border-radius:12px;background:white;border:1px solid #dbe6ed;position:relative}.funnel-step:not(:last-child):after{content:"→";position:absolute;right:-17px;top:45px;color:var(--blue);font-size:22px;font-weight:800;z-index:2}.funnel-step .small{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:900;color:var(--blue)}.funnel-step h3{font-size:17px;line-height:1.05;letter-spacing:-.03em;margin:13px 0 0}.funnel-step:nth-child(2) .small{color:var(--teal)}.funnel-step:nth-child(3) .small{color:var(--orange)}.funnel-step:nth-child(4) .small{color:#8a6a17}.funnel-step:nth-child(5){background:var(--ink);color:white;border-color:var(--ink)}.funnel-step:nth-child(5) .small{color:#7db0ff}.funnel-foot{text-align:center;margin:23px 0 0;font-size:18px;font-weight:800;letter-spacing:-.025em}
+  .boundary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.boundary-card{padding:22px;border-radius:15px;background:white;border:1px solid var(--line)}.boundary-card .symbol{font-size:23px;margin-bottom:13px}.boundary-card h3{font-size:16px;margin:0 0 7px}.boundary-card p{font-size:12px;color:var(--muted);margin:0}.boundary-card:first-child{border-top:4px solid var(--orange)}.boundary-card:nth-child(2){border-top:4px solid var(--yellow)}.boundary-card:nth-child(3){border-top:4px solid var(--teal)}
+  .footer{padding:27px 52px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center}.footer strong{font-size:15px}.footer span{font-size:12px;color:var(--muted);text-align:right}
+  @media (max-width:850px){.hero,.objective,.capture,.synthesis{grid-template-columns:1fr}.hero{padding-top:42px}.validation-grid{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:repeat(3,1fr);gap:22px}.workflow:before{display:none}.funnel-track{grid-template-columns:1fr}.funnel-step:not(:last-child):after{content:"↓";right:auto;top:auto;bottom:-21px;left:calc(50% - 7px)}.boundary{grid-template-columns:1fr}.topbar,.section,.footer,.hero{padding-left:26px;padding-right:26px}.footer{align-items:flex-start;flex-direction:column}.footer span{text-align:left}}
+  @media (max-width:520px){.validation-grid{grid-template-columns:1fr}.workflow{grid-template-columns:repeat(2,1fr)}.capture-row{grid-template-columns:1fr;gap:6px}.section-head{display:block}.section-intro{margin-top:12px}.hero-note{margin-top:8px}}
+  @media print{body{background:white}.page{margin:0;box-shadow:none;max-width:none}.section,.hero{break-inside:avoid}.topbar{padding-top:10px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar"><div class="brand">INTIVO</div><div class="status"><span class="dot"></span> Concept validation plan</div></div>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Revenue Decision OS · Discovery before delivery</div>
+      <h1>Learn first.<br><span style="color:var(--blue)">Define the MVP</span> second.</h1>
+      <p class="lead">A focused research plan to test whether Intivo solves a meaningful problem for complex B2B revenue organizations — and to turn what we learn into the right first product.</p>
+    </div>
+    <aside class="hero-note"><div class="kicker">The decision this research supports</div><strong>What should Intivo build first based on what we actually learned?</strong><p>Validate the problem, context, concept, value, and workflow before locking scope.</p></aside>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-number">01 · North star</div><h2>Validate the problem,<br>not the whole vision.</h2></div><p class="section-intro">The prototype is a conversation aid — not a finished product to sell. The goal is evidence strong enough to guide a focused MVP.</p></div>
+    <div class="objective">
+      <div class="objective-card main"><h3>Intivo — Revenue Decision OS</h3><p>Help complex B2B revenue teams move from fragmented signals to clearer decisions, coordinated action, and measurable outcomes.</p></div>
+      <div class="objective-card side"><div><div class="mini-label">Talk to people closest to revenue decisions</div><div class="side-quote">“Show me how you decide today — before showing me the product.”</div></div><div class="audience"><span class="pill">RevOps leaders</span><span class="pill">Sales leaders</span><span class="pill">Founders</span><span class="pill">Revenue leaders</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-number">02 · What to test</div><h2>Six questions that<br>earn the right to build.</h2></div><p class="section-intro">Focus on complex B2B organizations with multiple revenue systems, tools, and sources of context.</p></div>
+    <div class="validation-grid">
+      <article class="validation-card"><div class="num">01 / PROBLEM</div><h3>Do hard revenue decisions happen?</h3><p>Find the decisions that are difficult, recurring, and consequential.</p></article>
+      <article class="validation-card"><div class="num">02 / CONTEXT</div><h3>Is fragmentation the blocker?</h3><p>Test whether missing or scattered context slows decisions down.</p></article>
+      <article class="validation-card"><div class="num">03 / CONCEPT</div><h3>Does the idea click?</h3><p>See whether people understand and recognize a Revenue Decision OS.</p></article>
+      <article class="validation-card"><div class="num">04 / RELEVANCE</div><h3>Does it fit real moments?</h3><p>Connect the concept to decisions they actually make at work.</p></article>
+      <article class="validation-card"><div class="num">05 / VALUE</div><h3>Would it matter enough?</h3><p>Look for meaningful potential value, not polite approval.</p></article>
+      <article class="validation-card"><div class="num">06 / WORKFLOW</div><h3>Does the loop match reality?</h3><p>Test Signal → Context → Root Cause → Decision → Action → Outcome.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-number">03 · Conversation design</div><h2>Start with their reality.<br>Earn the reveal.</h2></div><p class="section-intro">Use open-ended questions and follow-ups. Let their answers determine where to go next.</p></div>
+    <div class="workflow-wrap">
+      <div class="workflow">
+        <div class="step"><div class="step-dot">01</div><h3>Understand</h3><p>Their role, team, goals</p></div>
+        <div class="step"><div class="step-dot">02</div><h3>Explore problem</h3><p>Decisions and friction</p></div>
+        <div class="step"><div class="step-dot">03</div><h3>Show Intivo</h3><p>Explain, don’t pitch</p></div>
+        <div class="step"><div class="step-dot">04</div><h3>Discuss</h3><p>Fit, language, workflow</p></div>
+        <div class="step"><div class="step-dot">05</div><h3>Validate value</h3><p>Impact and urgency</p></div>
+        <div class="step"><div class="step-dot">06</div><h3>Learn</h3><p>Concerns and next signal</p></div>
+      </div>
+      <div class="workflow-foot"><span><strong>Research method:</strong> interviews + existing concept prototype + notes after every conversation</span><span><strong>Rule:</strong> don’t lead with the solution</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-number">04 · Evidence capture</div><h2>Turn every conversation<br>into an MVP input.</h2></div><p class="section-intro">Capture the same shape of evidence each time so patterns become visible across customer types.</p></div>
+    <div class="capture">
+      <div class="capture-intro"><h3>One conversation.<br>Nine useful fields.</h3><p>Write notes immediately after the conversation while the language, examples, and emotional signals are still fresh.</p><div class="rule"><span>✓</span><div>Record what happened, not only what they said they wanted.</div></div><div class="rule"><span>✓</span><div>Keep repeated evidence separate from individual opinions.</div></div><div class="rule"><span>✓</span><div>Translate each learning into an MVP implication.</div></div></div>
+      <div class="capture-stack">
+        <div class="capture-row"><div class="label">Customer</div><div class="value">Who they are, role, team, company context</div></div>
+        <div class="capture-row"><div class="label">Current situation</div><div class="value">What was happening when the decision appeared?</div></div>
+        <div class="capture-row"><div class="label">Problem</div><div class="value">What made the decision difficult or slow?</div></div>
+        <div class="capture-row"><div class="label">Current workflow</div><div class="value">Tools, people, workarounds, handoffs</div></div>
+        <div class="capture-row"><div class="label">Reaction to Intivo</div><div class="value">Recognition, confusion, language that resonated</div></div>
+        <div class="capture-row"><div class="label">Value</div><div class="value">What could improve, and how much would it matter?</div></div>
+        <div class="capture-row"><div class="label">Concerns</div><div class="value">Objections, risks, trust gaps, missing context</div></div>
+        <div class="capture-row"><div class="label">MVP implication</div><div class="value">What this changes about the first product</div></div>
+        <div class="capture-row"><div class="label">Evidence strength</div><div class="value">Repeated signal, directional signal, or one-off opinion?</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-number">05 · Synthesis</div><h2>Look for patterns<br>that survive the room.</h2></div><p class="section-intro">After multiple conversations, compare what repeats — and keep meaningful differences between customer types visible.</p></div>
+    <div class="synthesis">
+      <div class="synth-card"><h3>Signals to find</h3><p>Cluster notes around what people repeatedly do, need, and struggle to explain.</p><div class="signal-list"><div class="signal"><i></i>Repeated problems and workflows</div><div class="signal"><i></i>Common decision situations</div><div class="signal"><i></i>Context gaps and value signals</div><div class="signal"><i></i>Objections, confusion, and customer differences</div></div></div>
+      <div class="synth-card"><h3>Evidence discipline</h3><p>Not every positive reaction deserves a place in the MVP. Weight signals by repetition and specificity.</p><div class="evidence-bar"><span></span><span></span><span></span></div><div class="legend"><span class="a"><b></b>Repeated evidence</span><span class="b"><b></b>Directional signal</span><span class="c"><b></b>Individual opinion</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-number">06 · Decision output</div><h2>Research becomes<br>a sharper first build.</h2></div><p class="section-intro">The final output is not a transcript. It is a grounded chain from what was observed to what gets built next.</p></div>
+    <div class="funnel">
+      <div class="funnel-track">
+        <div class="funnel-step"><div class="small">01 · Evidence</div><h3>Validated<br>problem</h3></div>
+        <div class="funnel-step"><div class="small">02 · Meaning</div><h3>Refined<br>concept</h3></div>
+        <div class="funnel-step"><div class="small">03 · Promise</div><h3>Value<br>hypothesis</h3></div>
+        <div class="funnel-step"><div class="small">04 · Focus</div><h3>Target<br>user</h3></div>
+        <div class="funnel-step"><div class="small">05 · Build</div><h3>MVP<br>scope</h3></div>
+      </div>
+      <div class="funnel-foot">What should Intivo build first — based on what we actually learned?</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-number">Guardrails</div><h2>Keep the research<br>honest.</h2></div><p class="section-intro">A good validation plan protects learning from premature certainty.</p></div>
+    <div class="boundary">
+      <div class="boundary-card"><div class="symbol">↗</div><h3>Don’t validate everything</h3><p>Focus on whether the core problem and concept deserve a first build.</p></div>
+      <div class="boundary-card"><div class="symbol">⊘</div><h3>Don’t build during validation</h3><p>Do not add features in response to early reactions before the pattern is clear.</p></div>
+      <div class="boundary-card"><div class="symbol">◌</div><h3>Don’t lock one decision too early</h3><p>Let the research reveal the highest-value first decision to support.</p></div>
+    </div>
+  </section>
+  <footer class="footer"><strong>INTIVO / Concept Validation Plan</strong><span>Learn first, then define the MVP.</span></footer>
+</main>
+</body>
+</html>
